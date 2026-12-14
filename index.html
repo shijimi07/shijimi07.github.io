@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>しじみー</title>
-<meta name="claude:search" content="ゲーム配信者しじみーの個人ホームページ。スマホとパソコンで別のレイアウトになり、パソコンでは赤い左パネルにしじみのキャラクターが立ち、スマホでは下にタブが並ぶ。しじみは目で追い、押すと喋り、放置すると寝落ちする。プロフィール、配信環境、全FPSダイヤチャレンジ、ミニゲーム「しじみ撃ち」、お知らせ、リンク、実績と隠しターミナルがある。">
+<meta name="claude:search" content="ゲーム配信者しじみーの個人ホームページ。スマホとパソコンで別のレイアウトになり、パソコンでは赤い左パネルにしじみのキャラクターが立ち、スマホでは下にタブが並ぶ。本人のイラストアイコンも載っていて、しじみのキャラクターは目で追い、押すと喋り、放置すると寝落ちする。プロフィール、配信環境、全FPSダイヤチャレンジ、ミニゲーム「しじみ撃ち」、お知らせ、リンク、実績と隠しターミナルがある。">
 <meta name="description" content="Twitchで毎日配信してるゲーム配信者、しじみーのホームページです。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="しじみー">
@@ -13,7 +13,8 @@
 <meta property="og:image" content="https://shijimi07.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f0d0e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 14C64 14 84 36 88 60C91 79 76 88 50 88C24 88 9 79 12 60C16 36 36 14 50 14Z' fill='%234a3d33'/%3E%3Cellipse cx='40' cy='56' rx='8' ry='9.5' fill='%23fff'/%3E%3Cellipse cx='60' cy='56' rx='8' ry='9.5' fill='%23fff'/%3E%3Ccircle cx='41' cy='58' r='4.5' fill='%23111'/%3E%3Ccircle cx='61' cy='58' r='4.5' fill='%23111'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1+Code&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
@@ -62,6 +63,7 @@ a{color:inherit}button{font:inherit}
 .zz.on{display:block}.zz span{display:inline-block;animation:zz 2.2s infinite}.zz span:nth-child(2){animation-delay:.4s;font-size:.8em}.zz span:nth-child(3){animation-delay:.8s;font-size:.6em}
 @keyframes zz{0%{transform:translate(0,10px);opacity:0}30%{opacity:1}100%{transform:translate(16px,-34px);opacity:0}}
 .n2{position:absolute;right:0;bottom:-8px;display:flex;align-items:flex-start;gap:4px;margin:0;transform:rotate(4deg);pointer-events:none}
+.av{display:block;flex:none;border-radius:50%;object-fit:cover;background:#fff}
 .name span{display:inline-block;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
 .name span:hover{transform:translateY(-.12em) rotate(-8deg)}
 /* キルログ（共通） */
@@ -83,7 +85,7 @@ a{color:inherit}button{font:inherit}
 .kv dd small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
 .pol{position:relative;margin:0;padding:12px 12px 14px;background:#f1ece6;color:#1a1517;transform:rotate(3deg);box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .tape{position:absolute;left:50%;top:-13px;width:96px;height:28px;margin-left:-48px;background:rgba(241,236,230,.5);transform:rotate(-5deg)}
-.ph{display:grid;place-items:center;aspect-ratio:1;background:var(--red)}.ph svg{width:64%}
+.ph{aspect-ratio:1;overflow:hidden;background:#fff}.ph img{display:block;width:100%;height:100%;object-fit:cover}
 .pol figcaption{margin-top:8px;font:20px/1.3 Yomogi,cursive;text-align:center}
 .lad{margin-top:32px}
 .row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:6px 24px;align-items:center;padding:20px 0;border-top:1px solid var(--ln)}
@@ -149,7 +151,8 @@ a{color:inherit}button{font:inherit}
 /* パソコン版：左に赤いパネル（固定）、右に中身 */
 .pc .pcw{display:grid;grid-template-columns:minmax(400px,40%) minmax(0,1fr);min-height:100vh}
 .pc .side{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px clamp(28px,3.4vw,56px);background:var(--red);color:var(--ink);overflow:hidden}
-.pc .side .feed{min-height:58px}
+.pc .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:60px}
+.pc .ptop .av{width:60px;height:60px;border:3px solid var(--ink)}
 .pc .name{font-size:clamp(64px,6.6vw,118px);letter-spacing:-.03em;white-space:nowrap}
 .pc .side .stg{width:min(100%,27vw,38vh);align-self:center}
 .pc .side .slab{background:#f1ece6}
@@ -181,7 +184,7 @@ a{color:inherit}button{font:inherit}
 .sp{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .sp .sbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--ln)}
 .sp .logo{display:flex;align-items:center;gap:8px;margin-right:auto;font:400 19px/1 "Dela Gothic One",sans-serif;text-decoration:none}
-.sp .logo svg{width:30px;height:30px}
+.sp .logo .av{width:34px;height:34px;border:2px solid var(--red)}
 .sp .sfeed{display:flex;align-items:center;justify-content:center;min-height:42px;padding:6px 16px;background:var(--s1);border-bottom:1px solid var(--ln)}
 .sp .sfeed .feed{align-items:center}
 .sp .shero{max-width:560px;margin:0 auto;padding:26px 16px 44px}
@@ -325,8 +328,8 @@ body[data-l=sp] .atray{top:64px}
       </div>
       <figure class="pol">
         <i class="tape" aria-hidden="true"></i>
-        <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mini"/></svg></div>
-        <figcaption>※本人ではありません</figcaption>
+        <div class="ph"><img src="icon.webp" alt="しじみーのアイコン" width="640" height="640" loading="lazy"></div>
+        <figcaption>本人です（アイコン）</figcaption>
       </figure>
     </div>
     <dl class="kv">
@@ -407,7 +410,7 @@ body[data-l=sp] .atray{top:64px}
 <template id="t-pc">
   <div class="pcw">
     <aside class="side">
-      <div class="feed" id="feed" data-max="2" aria-hidden="true"></div>
+      <div class="ptop"><img class="av" src="avatar.webp" alt="しじみーのアイコン" width="256" height="256"><div class="feed" id="feed" data-max="2" aria-hidden="true"></div></div>
       <h1 class="name" aria-label="しじみー"><span>し</span><span>じ</span><span>み</span><span>ー</span></h1>
       <div data-slot="clam"></div>
       <p class="lead">Twitchで毎日配信してるゲーム配信者です。顔出しで、だいたいFPSやってます。</p>
@@ -438,7 +441,7 @@ body[data-l=sp] .atray{top:64px}
 <!-- スマホ版 -->
 <template id="t-sp">
   <header class="sbar">
-    <a class="logo" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mini"/></svg>しじみー</a>
+    <a class="logo" href="#home"><img class="av" src="avatar.webp" alt="" width="256" height="256">しじみー</a>
     <button class="abtn" data-ach>実績 <span class="acount">0/10</span></button>
     <button class="tbtn" data-term aria-label="ターミナルを開く">&gt;_</button>
   </header>
