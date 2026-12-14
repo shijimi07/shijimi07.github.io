@@ -431,7 +431,7 @@ body[data-l=sp] .atray{top:64px}
       </nav>
       <div data-slot="content"></div>
       <footer class="pft">
-        <span>© 2026 しじみー ・ 最終更新 2026年12月14日</span>
+        <span>© 2026 しじみー ・ 最終更新 2026年12月14日 ・ アクセス数はGoatCounterで数えています（Cookieは使っていません）</span>
         <a href="#top" data-top>ページの上へ</a>
       </footer>
     </main>
@@ -468,6 +468,7 @@ body[data-l=sp] .atray{top:64px}
   <footer class="sft">
     <p>© 2026 しじみー ・ 最終更新 2026年12月14日</p>
     <p>パソコンで開くと、見た目が変わります。</p>
+    <p>アクセス数はGoatCounterで数えています（Cookieは使っていません）。</p>
   </footer>
   <nav class="tabs" aria-label="メニュー">
     <a href="#home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>ホーム</a>
@@ -853,6 +854,25 @@ mount();poke(true);
 const baseTitle=document.title;
 document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'おーい、戻ってきて':baseTitle});
 console.log('ソース見てる人へ: / キーでターミナルが開きます');
+}
+</script>
+<script>
+/* アクセス数を数える（GoatCounter・Cookieなし）。公開中のサイトだけで動き、#nocount で開いたブラウザは数えない */
+{
+  let skip=false,msg='';
+  try{
+    if(location.hash==='#nocount'){localStorage.setItem('shijimi-nocount','1');msg='このブラウザからの訪問は数えません';}
+    else if(location.hash==='#count'){localStorage.removeItem('shijimi-nocount');msg='このブラウザからの訪問も数えます';}
+    skip=localStorage.getItem('shijimi-nocount')==='1';
+  }catch(e){}
+  if(msg){
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    const t=document.getElementById('toast');if(t){t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000)}
+  }
+  if(!skip&&location.hostname==='shijimi07.github.io'){
+    const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
+    sc.setAttribute('data-goatcounter','https://shijimi07.goatcounter.com/count');document.head.append(sc);
+  }
 }
 </script>
 </body>
