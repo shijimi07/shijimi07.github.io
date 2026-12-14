@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>しじみー</title>
+<meta name="claude:search" content="ゲーム配信者しじみーの個人ホームページ。スマホとパソコンで別のレイアウトになり、パソコンでは赤い左パネルにしじみのキャラクターが立ち、スマホでは下にタブが並ぶ。しじみは目で追い、押すと喋り、放置すると寝落ちする。プロフィール、配信環境、全FPSダイヤチャレンジ、ミニゲーム「しじみ撃ち」、お知らせ、リンク、実績と隠しターミナルがある。">
+<meta name="description" content="Twitchで毎日配信してるゲーム配信者、しじみーのホームページです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="しじみー">
+<meta property="og:description" content="Twitchで毎日配信してるゲーム配信者、しじみーのホームページです。">
+<meta property="og:url" content="https://shijimi07.github.io/">
+<meta property="og:image" content="https://shijimi07.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f0d0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 14C64 14 84 36 88 60C91 79 76 88 50 88C24 88 9 79 12 60C16 36 36 14 50 14Z' fill='%234a3d33'/%3E%3Cellipse cx='40' cy='56' rx='8' ry='9.5' fill='%23fff'/%3E%3Cellipse cx='60' cy='56' rx='8' ry='9.5' fill='%23fff'/%3E%3Ccircle cx='41' cy='58' r='4.5' fill='%23111'/%3E%3Ccircle cx='61' cy='58' r='4.5' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1+Code&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+/* 黒地に赤。手書きのメモで人の気配を足す。両テーマとも同じ夜 */
+:root{color-scheme:dark;--bg:#0f0d0e;--s1:#171315;--s2:#221d20;--txt:#f1ece6;--sub:#a59da0;--red:#ff3347;--ink:#0f0d0e;--dia:#5ce1ff;--ln:rgba(241,236,230,.14)}
+:root.dia{--red:#5ce1ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}button{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:2px solid var(--red);background:var(--red);color:var(--ink);font-weight:900;font-size:17px;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--txt);border-color:var(--txt)}.btn.ghost{background:transparent;color:var(--txt);border-color:var(--txt)}.btn.ghost:hover{background:var(--txt);color:var(--ink)}
+.note{font-family:Yomogi,"Zen Kaku Gothic New",cursive;font-size:20px;line-height:1.3}
+.note svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.abtn,.tbtn{min-height:44px;padding:0 14px;cursor:pointer;background:transparent;font-size:14px}
+.abtn{border:1px solid var(--ln);color:var(--txt);font-weight:700}.abtn:hover{border-color:var(--txt)}
+.tbtn{border:1px solid var(--red);color:var(--red);font-family:"M PLUS 1 Code",monospace}.tbtn:hover{background:var(--red);color:var(--ink)}
+:focus-visible{outline:3px solid var(--dia);outline-offset:3px}
+#xp{position:fixed;left:0;right:0;top:0;z-index:70;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;pointer-events:none}
+@media (hover:hover) and (pointer:fine){body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M16 4v7M16 21v7M4 16h7M21 16h7' stroke='%230f0d0e' stroke-width='5'/%3E%3Cpath d='M16 4v7M16 21v7M4 16h7M21 16h7' stroke='white' stroke-width='2.2'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ff3347'/%3E%3C/svg%3E") 16 16,crosshair}a,button,[role=button]{cursor:pointer}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<style>
+/* しじみ（共通） */
+.stg{position:relative;width:100%;aspect-ratio:1/1.02}
+.slab{position:absolute;inset:8% 6% 14% 8%;background:var(--red);transform:rotate(-4deg)}
+.clambtn{position:absolute;inset:4% 2% 6%;display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.clambtn svg{display:block;width:100%;height:100%;overflow:visible}
+#bob{animation:bob 3.4s ease-in-out infinite}.sh{animation:shad 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-10px)}}@keyframes shad{50%{transform:scaleX(.88)}}
+#body{transform-origin:200px 346px}#body.boing{animation:boing .45s}
+@keyframes boing{30%{transform:scale(1.09,.88)}60%{transform:scale(.95,1.06)}}
+.eye{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+#clam.sleep .eye{animation:none;transform:scaleY(.08)}#clam.sleep #bob{animation-duration:6s}
+#clam:not(.talk) #mo,#clam.talk #mc{display:none}
+#mo{animation:mouth .18s infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes mouth{to{transform:scaleY(.45)}}
+#shades{transform:translateY(-250px);opacity:0;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+#clam.cool #shades{transform:none;opacity:1}
+.bubble{position:absolute;left:0;top:2%;z-index:4;max-width:74%;padding:9px 15px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;font-weight:900;font-size:16px;line-height:1.45;transform:scale(0);transform-origin:80% 100%;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.bubble.show{transform:scale(1)}
+.zz{position:absolute;right:18%;top:14%;z-index:4;display:none;font:30px/1 Yomogi,cursive;pointer-events:none}
+.zz.on{display:block}.zz span{display:inline-block;animation:zz 2.2s infinite}.zz span:nth-child(2){animation-delay:.4s;font-size:.8em}.zz span:nth-child(3){animation-delay:.8s;font-size:.6em}
+@keyframes zz{0%{transform:translate(0,10px);opacity:0}30%{opacity:1}100%{transform:translate(16px,-34px);opacity:0}}
+.n2{position:absolute;right:0;bottom:-8px;display:flex;align-items:flex-start;gap:4px;margin:0;transform:rotate(4deg);pointer-events:none}
+.name span{display:inline-block;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.name span:hover{transform:translateY(-.12em) rotate(-8deg)}
+/* キルログ（共通） */
+.feed{display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
+.kf{display:flex;align-items:center;gap:9px;padding:4px 10px;background:rgba(15,13,14,.9);color:var(--txt);border:1px solid var(--ln);font-weight:700;font-size:13px;line-height:1.4;white-space:nowrap;animation:kf .3s ease-out;transition:opacity .4s}
+.kf.out{opacity:0}.kf .me{color:var(--red)}.kf svg{width:32px;height:11px;fill:var(--txt)}
+@keyframes kf{from{transform:translateX(30px);opacity:0}}
+</style>
+
+<style>
+/* 中身のセクション（共通） */
+.sec h2{margin-bottom:24px}
+.sec p{margin:0 0 16px}
+.sub{margin:40px 0 4px;font-size:22px}
+.kv{margin:14px 0 0}
+.kv div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 16px;padding:12px 0;border-top:1px solid var(--ln)}
+.kv div:last-child{border-bottom:1px solid var(--ln)}
+.kv dt{color:var(--sub);font-size:15px}.kv dd{margin:0;font-weight:700}
+.kv dd small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.pol{position:relative;margin:0;padding:12px 12px 14px;background:#f1ece6;color:#1a1517;transform:rotate(3deg);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.tape{position:absolute;left:50%;top:-13px;width:96px;height:28px;margin-left:-48px;background:rgba(241,236,230,.5);transform:rotate(-5deg)}
+.ph{display:grid;place-items:center;aspect-ratio:1;background:var(--red)}.ph svg{width:64%}
+.pol figcaption{margin-top:8px;font:20px/1.3 Yomogi,cursive;text-align:center}
+.lad{margin-top:32px}
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:6px 24px;align-items:center;padding:20px 0;border-top:1px solid var(--ln)}
+.row:last-child{border-bottom:1px solid var(--ln)}
+.row h3{font-size:22px}.row small{display:block;margin-top:6px;font-size:14px;color:var(--sub)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-top:42px;overflow:hidden}
+.steps::before{content:"";position:absolute;left:10%;right:10%;top:59px;height:2px;background:var(--ln)}
+.steps span{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.steps span i{width:22px;height:22px;margin:6px 0;transform:rotate(45deg);background:var(--c);border:2px solid var(--bg)}
+.steps .goal{color:var(--txt);font-weight:700}.steps .goal i{width:28px;height:28px;margin:3px 0}
+.pin{position:absolute;left:0;right:0;top:0;height:34px;animation:wander var(--d) ease-in-out var(--o) infinite}
+.pin i{position:absolute;left:10%;top:0;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--red);color:var(--ink);font:400 16px/28px "Dela Gothic One",sans-serif;font-style:normal;text-align:center}
+@keyframes wander{0%,12%{transform:translateX(0)}20%,32%{transform:translateX(20%)}40%,50%{transform:translateX(40%)}58%,66%{transform:translateX(20%)}74%,84%{transform:translateX(60%)}92%,100%{transform:translateX(0)}}
+.steps.off{opacity:.3}
+.n3{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--sub);transform:rotate(-1deg)}
+@media(prefers-reduced-motion:reduce){.pin{display:none}}
+.box{position:relative;background:var(--s1);border:1px solid var(--ln)}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--ln);font-size:14px;color:var(--sub)}
+.hud b{margin-left:6px;font-size:21px;font-weight:900;color:var(--txt);font-variant-numeric:tabular-nums}
+.hud span:first-child b{color:var(--red)}
+.snd{margin-left:auto;min-height:44px;padding:0 12px;border:1px solid var(--ln);background:transparent;color:var(--txt);font-size:14px;cursor:pointer}
+#stage{position:relative;aspect-ratio:16/9;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background-color:#0b090a;background-image:linear-gradient(rgba(255,51,71,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,51,71,.08) 1px,transparent 1px);background-size:44px 44px;background-position:center}
+#stage.shake{animation:shake .3s}
+@keyframes shake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+.tg{position:absolute;animation:life var(--life) linear forwards;-webkit-tap-highlight-color:transparent}
+.tg svg{display:block;width:100%;height:100%;pointer-events:none}
+@keyframes life{0%{transform:scale(0)}10%{transform:scale(1.12)}16%{transform:scale(1)}100%{transform:scale(.4)}}
+.pop{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:20px;color:#fff;white-space:nowrap;pointer-events:none;animation:up .6s ease-out forwards}
+.pop.m{font-size:14px;color:var(--sub)}
+@keyframes up{to{transform:translate(-50%,-170%);opacity:0}}
+.shd{position:absolute;width:7px;height:7px;margin:-3px;background:var(--red);pointer-events:none;animation:shd .45s ease-out forwards}
+@keyframes shd{from{transform:rotate(45deg)}to{transform:translate(var(--x),var(--y)) rotate(220deg) scale(.2);opacity:0}}
+.bnr{position:absolute;left:50%;top:50%;z-index:4;font:400 clamp(28px,6vw,52px)/1 "Dela Gothic One",sans-serif;color:#fff;text-shadow:4px 4px 0 var(--red);white-space:nowrap;pointer-events:none;animation:bnr .9s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes bnr{0%{transform:translate(-50%,-50%) scale(2);opacity:0}15%{transform:translate(-50%,-50%) scale(1);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-50%) scale(.9);opacity:0}}
+.ov{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;text-align:center;background:rgba(11,9,10,.86)}
+.ov[hidden]{display:none}
+.ov h3{font-size:clamp(34px,6vw,56px)}
+.ovk{margin:0 0 10px!important;font-weight:900;font-size:15px;color:var(--red)}
+.ovs{margin:12px 0 0!important;font-size:14px;color:var(--sub)}
+.ov .btn{margin-top:20px}
+.ovb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rk{display:flex;align-items:center;justify-content:center;gap:16px}
+.rk i{width:26px;height:26px;transform:rotate(45deg)}
+.rs{margin:10px 0 0!important;font-size:30px;font-weight:900;line-height:1}
+.rm{margin:10px 0 0!important;font-weight:700}
+.ranks{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px!important;font-size:14px;color:var(--sub)}
+.ranks span{display:inline-flex;align-items:center;gap:8px}.ranks i{width:11px;height:11px;transform:rotate(45deg);background:var(--c)}
+.news ul{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:2px 20px;padding:14px 0;border-top:1px solid var(--ln)}
+.news li:last-child{border-bottom:1px solid var(--ln)}
+.news time{color:var(--sub);font-variant-numeric:tabular-nums}
+.tiles{display:grid;gap:12px;margin-top:22px}
+.tile{position:relative;display:flex;flex-direction:column;gap:2px;padding:20px 22px;border:2px solid var(--txt);text-decoration:none;transition:background .15s,color .15s}
+.tile:hover{background:var(--txt);color:var(--ink)}
+.tile small{font-size:14px;color:var(--sub)}.tile:hover small{color:#4a4346}
+.tile b{margin-top:8px;font:400 40px/1 "Dela Gothic One",sans-serif}
+.tile span{font-weight:700;color:var(--red)}
+.tile .arr{position:absolute;right:18px;top:12px;font-size:26px;font-style:normal}
+.tile.tw{background:var(--red);border-color:var(--red);color:var(--ink)}.tile.tw small{color:rgba(15,13,14,.7)}.tile.tw span{color:var(--ink)}.tile.tw:hover{background:var(--txt);border-color:var(--txt)}
+</style>
+
+<style>
+/* パソコン版：左に赤いパネル（固定）、右に中身 */
+.pc .pcw{display:grid;grid-template-columns:minmax(400px,40%) minmax(0,1fr);min-height:100vh}
+.pc .side{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px clamp(28px,3.4vw,56px);background:var(--red);color:var(--ink);overflow:hidden}
+.pc .side .feed{min-height:58px}
+.pc .name{font-size:clamp(64px,6.6vw,118px);letter-spacing:-.03em;white-space:nowrap}
+.pc .side .stg{width:min(100%,27vw,38vh);align-self:center}
+.pc .side .slab{background:#f1ece6}
+.pc .side .lead{margin:0;max-width:28em;font-size:17px;font-weight:700}
+.pc .cta{display:flex;flex-wrap:wrap;gap:10px}
+.pc .side .btn{background:var(--ink);border-color:var(--ink);color:#f1ece6}.pc .side .btn:hover{background:#f1ece6;border-color:#f1ece6;color:var(--ink)}
+.pc .side .btn.ghost{background:transparent;color:var(--ink)}.pc .side .btn.ghost:hover{background:var(--ink);color:#f1ece6}
+.pc .side .n1{display:flex;align-items:flex-end;gap:6px;margin:0 0 0 6px;transform:rotate(-2deg);transform-origin:left}
+.pc .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:6px}
+.pc .side .abtn,.pc .side .tbtn{border-color:var(--ink);color:var(--ink)}
+.pc .side .abtn:hover,.pc .side .tbtn:hover{background:var(--ink);color:#f1ece6}
+.pc .kbd{font-size:13px;color:rgba(15,13,14,.72)}
+.pc .pmain{padding:0 clamp(32px,5vw,88px)}
+.pc .pnav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:2px 4px;padding:14px 0;background:var(--bg);border-bottom:1px solid var(--ln)}
+.pc .pnav a{padding:8px 12px;font-weight:700;font-size:15px;color:var(--sub);text-decoration:none}
+.pc .pnav a:hover{color:var(--txt);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
+.pc .sec{max-width:780px;padding:76px 0;border-bottom:1px solid var(--ln)}
+.pc .sec h2{font-size:clamp(34px,3.6vw,50px)}
+.pc .sec p{font-size:17px;max-width:36em}
+.pc .pf{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:40px;align-items:start}
+.pc .pol{margin-top:70px}.pc .pol figcaption{font-size:18px}
+.pc .pft{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:36px 0 44px;font-size:14px;color:var(--sub)}
+.pc .pft a{font-weight:700;color:var(--txt);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media(max-height:660px){.pc .side{position:relative;height:auto;min-height:100vh}}
+</style>
+
+<style>
+/* スマホ版：上にバー、下にタブ、片手で押しやすい大きさ */
+.sp{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.sp .sbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--ln)}
+.sp .logo{display:flex;align-items:center;gap:8px;margin-right:auto;font:400 19px/1 "Dela Gothic One",sans-serif;text-decoration:none}
+.sp .logo svg{width:30px;height:30px}
+.sp .sfeed{display:flex;align-items:center;justify-content:center;min-height:42px;padding:6px 16px;background:var(--s1);border-bottom:1px solid var(--ln)}
+.sp .sfeed .feed{align-items:center}
+.sp .shero{max-width:560px;margin:0 auto;padding:26px 16px 44px}
+.sp .name{font-size:clamp(56px,17vw,96px);letter-spacing:-.03em}
+.sp .shero .stg{max-width:330px;margin:10px auto 22px}
+.sp .lead{margin:0;font-size:17px}
+.sp .cta2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.sp .cta2 .btn{min-height:58px;padding:0 12px}
+.sp .n1{display:flex;align-items:flex-end;gap:6px;margin:14px 0 0 6px;font-size:18px;transform:rotate(-2deg);transform-origin:left}
+.sp .sec{max-width:560px;margin:0 auto;padding:56px 16px;border-top:1px solid var(--ln)}
+.sp .sec h2{font-size:32px}
+.sp .sec p{font-size:16px}
+.sp .pol{width:min(74%,250px);margin:30px auto 8px}
+.sp .kv div{grid-template-columns:minmax(0,1fr)}
+.sp .row{grid-template-columns:minmax(0,1fr)}
+.sp #stage{aspect-ratio:3/4}
+.sp .news li{grid-template-columns:minmax(0,1fr)}
+.sp .sft{max-width:560px;margin:0 auto;padding:28px 16px 36px;border-top:1px solid var(--ln);font-size:14px;color:var(--sub)}
+.sp .sft p{margin:0 0 6px}
+.sp .tabs{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(15,13,14,.97);border-top:1px solid var(--ln)}
+.sp .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.sp .tabs a.on{color:var(--red)}
+.sp .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body[data-l=sp] .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body[data-l=sp] .atray{top:64px}
+</style>
+
+<style>
+/* 重ねて出すもの（共通） */
+.term{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(11,9,10,.72)}
+.term[hidden]{display:none}
+.tbox{display:flex;flex-direction:column;width:min(720px,100%);height:min(500px,82vh);background:#0b090a;color:var(--txt);border:1px solid var(--red);font:15px/1.6 "M PLUS 1 Code",monospace}
+.tbar{display:flex;justify-content:space-between;align-items:center;padding-left:14px;background:var(--s2);border-bottom:1px solid var(--ln);font-size:14px}
+.tbar button{width:44px;height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+.tout{flex:1;overflow-y:auto;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tout .u{color:var(--red)}.tout a{color:var(--dia)}
+.tf{display:flex;align-items:center;gap:8px;padding:4px 14px;border-top:1px solid var(--ln)}
+.tf label{color:var(--red)}
+.tf input{flex:1;min-height:44px;border:0;background:transparent;color:var(--txt);font:16px "M PLUS 1 Code",monospace;outline:none;caret-color:var(--red)}
+.chips{display:flex;gap:6px;padding:0 14px 14px;overflow-x:auto}
+.chips button{flex:none;min-height:44px;padding:0 12px;border:0;background:var(--s2);color:var(--txt);font:14px "M PLUS 1 Code",monospace;cursor:pointer}
+.chips button:hover{background:var(--red);color:var(--ink)}
+.abox{display:flex;flex-direction:column;width:min(540px,100%);max-height:84vh;background:var(--s1);border:1px solid var(--ln)}
+.abox .tbar{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:15px}
+#alist{list-style:none;margin:0;padding:6px 18px 8px;overflow-y:auto}
+#alist li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--ln)}
+#alist li>i{flex:none;width:16px;height:16px;margin:0 4px;transform:rotate(45deg);border:1.5px solid var(--sub)}
+#alist li.got>i{background:var(--red);border-color:var(--red)}
+#alist b{display:block;font-size:16px}#alist span{font-size:13px;color:var(--sub)}
+#alist li:not(.got) b{color:var(--sub)}
+.anote{margin:0;padding:8px 18px 16px;font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:120;max-width:calc(100% - 32px);padding:12px 18px;background:var(--txt);color:var(--ink);font-weight:900;opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:transform .3s ease-out,opacity .3s,visibility .3s}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.atray{position:fixed;right:16px;top:20px;z-index:125;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.at{display:flex;align-items:center;gap:12px;width:min(300px,calc(100vw - 32px));padding:10px 14px;background:var(--s2);border:1px solid var(--ln);animation:at .35s ease-out;transition:opacity .4s}
+.at.out{opacity:0}
+.at>i{flex:none;width:18px;height:18px;margin:0 4px;transform:rotate(45deg);background:var(--red)}
+.at small{display:block;font-size:12px;color:var(--sub)}.at b{display:block;font-size:15px;line-height:1.3}
+@keyframes at{from{transform:translateX(40px);opacity:0}}
+.hm{position:fixed;width:24px;height:24px;margin:-12px 0 0 -12px;z-index:140;pointer-events:none;animation:hm .35s ease-out forwards}
+@keyframes hm{from{transform:scale(.6);opacity:1}to{transform:scale(1.35);opacity:0}}
+.cf{position:fixed;top:-40px;z-index:130;pointer-events:none;animation:fall 2s linear forwards}
+@keyframes fall{to{transform:translateY(calc(100vh + 80px)) rotate(540deg)}}
+.nojs{max-width:560px;margin:0 auto;padding:48px 16px}
+</style>
+</head>
+<body>
+<div id="xp" aria-hidden="true"></div>
+<div id="app"></div>
+<noscript><div class="nojs"><h1>しじみー</h1><p>Twitchで毎日配信してるゲーム配信者です。</p><p><a href="https://www.twitch.tv/shijimin07">Twitch（shijimin07）</a> ／ <a href="https://x.com/jagakids">X（@jagakids）</a></p></div></noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mini" viewBox="0 0 100 100">
+    <path d="M50 14C64 14 84 36 88 60C91 79 76 88 50 88C24 88 9 79 12 60C16 36 36 14 50 14Z" fill="#4a3d33"/>
+    <path d="M50 88C76 88 91 79 88 60C86 50 81 40 74 32C80 52 72 74 50 80C34 84 20 80 13 70C17 82 30 88 50 88Z" fill="rgba(0,0,0,.3)"/>
+    <path d="M27 45C32 32 41 24 50 22" stroke="rgba(255,255,255,.45)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="56" rx="7.5" ry="9" fill="#fff"/><ellipse cx="60" cy="56" rx="7.5" ry="9" fill="#fff"/>
+    <circle cx="41" cy="58" r="4" fill="#0f0d0e"/><circle cx="61" cy="58" r="4" fill="#0f0d0e"/>
+    <path d="M45 70Q50 74 55 70" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="gun" viewBox="0 0 60 20"><path d="M2 7h31l4-3h9v3h12v4H46l-2 7h-6l1.5-7H36l-3 4h-6l1-4H2z"/></symbol>
+</svg>
+
+<!-- しじみ本体（どちらの版でも使う） -->
+<template id="t-clam">
+  <div class="stg">
+    <div class="slab" aria-hidden="true"></div>
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+    <div class="zz" id="zz" aria-hidden="true"><span>Z</span><span>z</span><span>z</span></div>
+    <button class="clambtn" id="clambtn" aria-label="しじみに話しかける">
+      <svg id="clam" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e5b49"/><stop offset="1" stop-color="#17110e"/></linearGradient>
+          <path id="sp" d="M200 72C252 72 330 150 346 240C358 312 300 346 200 346C100 346 42 312 54 240C70 150 148 72 200 72Z"/>
+          <clipPath id="sc"><use href="#sp"/></clipPath>
+        </defs>
+        <ellipse class="sh" cx="200" cy="372" rx="138" ry="14" fill="rgba(0,0,0,.35)"/>
+        <g id="bob"><g id="body">
+          <use href="#sp" fill="url(#sg)"/>
+          <g clip-path="url(#sc)">
+            <ellipse cx="320" cy="340" rx="200" ry="130" fill="rgba(0,0,0,.3)"/>
+            <g fill="none" stroke="rgba(255,226,170,.16)" stroke-width="3">
+              <use href="#sp" transform="translate(200 72) scale(.84) translate(-200 -72)"/>
+              <use href="#sp" transform="translate(200 72) scale(.68) translate(-200 -72)"/>
+              <use href="#sp" transform="translate(200 72) scale(.52) translate(-200 -72)"/>
+              <use href="#sp" transform="translate(200 72) scale(.36) translate(-200 -72)"/>
+            </g>
+          </g>
+          <path d="M102 180C120 134 158 100 194 90" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="200" cy="80" rx="17" ry="9" fill="#8a7660"/>
+          <path d="M60 206C50 -12 350 -12 340 206" fill="none" stroke="#0f0d0e" stroke-width="16" stroke-linecap="round"/>
+          <rect x="34" y="194" width="50" height="88" rx="20" fill="#0f0d0e"/><rect x="316" y="194" width="50" height="88" rx="20" fill="#0f0d0e"/>
+          <rect x="47" y="212" width="11" height="52" rx="5.5" fill="#ff3347"/><rect x="342" y="212" width="11" height="52" rx="5.5" fill="#ff3347"/>
+          <path d="M62 280C66 326 112 340 150 328" fill="none" stroke="#0f0d0e" stroke-width="8" stroke-linecap="round"/>
+          <rect x="144" y="316" width="32" height="22" rx="11" fill="#0f0d0e"/>
+          <ellipse cx="122" cy="268" rx="18" ry="11" fill="#ff7a86" opacity=".5"/><ellipse cx="278" cy="268" rx="18" ry="11" fill="#ff7a86" opacity=".5"/>
+          <g class="eye"><ellipse cx="158" cy="214" rx="30" ry="36" fill="#fff"/><g id="p1"><circle cx="158" cy="220" r="15" fill="#0f0d0e"/><circle cx="163" cy="213" r="5" fill="#fff"/></g></g>
+          <g class="eye"><ellipse cx="242" cy="214" rx="30" ry="36" fill="#fff"/><g id="p2"><circle cx="242" cy="220" r="15" fill="#0f0d0e"/><circle cx="247" cy="213" r="5" fill="#fff"/></g></g>
+          <g id="shades">
+            <path d="M96 174H304V190Q304 195 298 195L289 236Q285 253 266 253H222Q207 253 204 238L200.5 212Q200 207 199.5 212L196 238Q193 253 178 253H134Q115 253 111 236L102 195Q96 195 96 190Z" fill="#0f0d0e"/>
+            <g id="glare" fill="rgba(255,255,255,.2)"><path d="M132 200H150L136 246H120Z"/><path d="M218 200H234L222 246H208Z"/></g>
+          </g>
+          <path id="mc" d="M184 268Q200 284 216 268" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+          <ellipse id="mo" cx="200" cy="274" rx="13" ry="11" fill="#3a0e14" stroke="#fff" stroke-width="4"/>
+        </g></g>
+      </svg>
+    </button>
+    <p class="note n2" aria-hidden="true"><svg viewBox="0 0 50 44" width="38" height="34"><path d="M42 40C40 26 30 14 10 8M10 8l9-5M10 8l6 9"/></svg>押すとしゃべる</p>
+  </div>
+</template>
+
+<!-- 中身（どちらの版でも使う） -->
+<template id="t-content">
+  <section class="sec" id="profile">
+    <div class="pf">
+      <div>
+        <h2>プロフィール</h2>
+        <p>しじみーです。Twitchで毎日配信してます。顔出しで、APEXとかVALORANTとか、FPSをやってることが多いです。</p>
+        <p>ゲームは好きだけど、うまいかと言われると正直微妙です。そのぶん、見に来てくれた人が笑ってくれる配信にしたいと思ってやってます。学生のころから人を楽しませるのが好きでした。</p>
+        <p>昼は会社でインフラエンジニアをやってます。なので、このサイトにもそれっぽい隠し要素を入れてあります。</p>
+      </div>
+      <figure class="pol">
+        <i class="tape" aria-hidden="true"></i>
+        <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mini"/></svg></div>
+        <figcaption>※本人ではありません</figcaption>
+      </figure>
+    </div>
+    <dl class="kv">
+      <div><dt>配信</dt><dd>Twitch（毎日・顔出し）</dd></div>
+      <div><dt>配信回数</dt><dd>300回以上</dd></div>
+      <div><dt>よくやるゲーム</dt><dd>APEX、VALORANT、OVERWATCH 2</dd></div>
+      <div><dt>ほかに好きなゲーム</dt><dd>モンスト、太鼓の達人</dd></div>
+    </dl>
+    <h3 class="sub">配信環境</h3>
+    <dl class="kv">
+      <div><dt>PC</dt><dd>LEVEL∞ ZETAコラボモデル<small>Core Ultra 5 225F ／ RTX 5060 8GB ／ メモリ32GB ／ SSD 2TB</small></dd></div>
+      <div><dt>イヤホン</dt><dd>SteelSeries Arctis GameBuds</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="challenge">
+    <h2>全FPSダイヤチャレンジ</h2>
+    <p>APEX、VALORANT、OVERWATCH 2……FPSのランクを全部ダイヤにするまで終わらない企画です。iiTzTimmyがやってた全FPS最高ランクチャレンジの、雑魚版みたいなものです。</p>
+    <p>ゲームは好きだけどうまくはない、っていう人と一緒にがんばれたらいいなと思って始めました。期限は決めてないです。一生やるつもりです。</p>
+    <div class="lad">
+      <div class="row">
+        <div><h3>APEX LEGENDS</h3><small>挑戦中</small></div>
+        <div class="steps"><div class="pin" style="--d:11s;--o:-1s"><i>?</i></div><span style="--c:#b87333"><i></i>ブロンズ</span><span style="--c:#c0c4cc"><i></i>シルバー</span><span style="--c:#f2c94c"><i></i>ゴールド</span><span style="--c:#7fd1c7"><i></i>プラチナ</span><span class="goal" style="--c:#5ce1ff"><i></i>ダイヤ</span></div>
+      </div>
+      <div class="row">
+        <div><h3>VALORANT</h3><small>挑戦中</small></div>
+        <div class="steps"><div class="pin" style="--d:9s;--o:-4s"><i>?</i></div><span style="--c:#b87333"><i></i>ブロンズ</span><span style="--c:#c0c4cc"><i></i>シルバー</span><span style="--c:#f2c94c"><i></i>ゴールド</span><span style="--c:#7fd1c7"><i></i>プラチナ</span><span class="goal" style="--c:#5ce1ff"><i></i>ダイヤ</span></div>
+      </div>
+      <div class="row">
+        <div><h3>OVERWATCH 2</h3><small>挑戦中</small></div>
+        <div class="steps"><div class="pin" style="--d:13s;--o:-7s"><i>?</i></div><span style="--c:#b87333"><i></i>ブロンズ</span><span style="--c:#c0c4cc"><i></i>シルバー</span><span style="--c:#f2c94c"><i></i>ゴールド</span><span style="--c:#7fd1c7"><i></i>プラチナ</span><span class="goal" style="--c:#5ce1ff"><i></i>ダイヤ</span></div>
+      </div>
+      <div class="row">
+        <div><h3>ほかのFPS</h3><small>そのうち増えます</small></div>
+        <div class="steps off"><span style="--c:#b87333"><i></i>ブロンズ</span><span style="--c:#c0c4cc"><i></i>シルバー</span><span style="--c:#f2c94c"><i></i>ゴールド</span><span style="--c:#7fd1c7"><i></i>プラチナ</span><span class="goal" style="--c:#5ce1ff"><i></i>ダイヤ</span></div>
+      </div>
+    </div>
+    <p class="note n3"><svg viewBox="0 0 40 30" width="30" height="22" aria-hidden="true"><path d="M36 26C26 24 14 18 8 6M8 6l-1 9M8 6l8 3"/></svg>？が今いるところ。上がったり下がったりするので、ほんとの位置は配信で</p>
+  </section>
+
+  <section class="sec" id="aim">
+    <h2>しじみ撃ち</h2>
+    <p>おまけのミニゲームです。20秒で、出てくるしじみをできるだけ撃ってください。スコアでランクが出ます。結果はコピーしてXに貼れます。</p>
+    <div class="box">
+      <div class="hud">
+        <span>残り<b id="hT">20.0</b></span><span>スコア<b id="hS">0</b></span><span>コンボ<b id="hC">0</b></span><span>ベスト<b id="hB">0</b></span>
+        <button class="snd" id="gSnd" aria-pressed="true">音 オン</button>
+      </div>
+      <div id="stage">
+        <div class="ov" id="ovStart"><div>
+          <p class="ovk">20秒・出てきたしじみを撃つ</p>
+          <h3>しじみ撃ち</h3>
+          <button class="btn" id="gStart">スタート</button>
+          <p class="ovs">外すとコンボが切れます。5連続ごとに点が増えます。</p>
+        </div></div>
+        <div class="ov" id="ovRes" hidden><div>
+          <p class="ovk">ランク</p>
+          <div class="rk"><i id="rGem"></i><h3 id="rName">ブロンズ</h3></div>
+          <p class="rs" id="rScore">0点</p>
+          <p class="ovs" id="rMeta"></p>
+          <p class="rm" id="rMsg"></p>
+          <div class="ovb"><button class="btn" id="gAgain">もう一回</button><button class="btn ghost" id="gCopy">結果をコピー</button></div>
+        </div></div>
+      </div>
+    </div>
+    <p class="ranks"><span style="--c:#b87333"><i></i>ブロンズ 0点〜</span><span style="--c:#c0c4cc"><i></i>シルバー 12点〜</span><span style="--c:#f2c94c"><i></i>ゴールド 22点〜</span><span style="--c:#7fd1c7"><i></i>プラチナ 32点〜</span><span style="--c:#5ce1ff"><i></i>ダイヤ 42点〜</span><span style="--c:#ff3347"><i></i>しじみマスター 55点〜</span></p>
+  </section>
+
+  <section class="sec news" id="news">
+    <h2>お知らせ</h2>
+    <ul>
+      <li><time datetime="2026-12-14">2026.12.14</time><span>ホームページを作りました。スマホとパソコンで見た目が変わるので、よかったら両方で見てみてください。隠し要素もいくつかあります。</span></li>
+    </ul>
+  </section>
+</template>
+
+<!-- パソコン版 -->
+<template id="t-pc">
+  <div class="pcw">
+    <aside class="side">
+      <div class="feed" id="feed" data-max="2" aria-hidden="true"></div>
+      <h1 class="name" aria-label="しじみー"><span>し</span><span>じ</span><span>み</span><span>ー</span></h1>
+      <div data-slot="clam"></div>
+      <p class="lead">Twitchで毎日配信してるゲーム配信者です。顔出しで、だいたいFPSやってます。</p>
+      <div class="cta">
+        <a class="btn" href="https://www.twitch.tv/shijimin07" target="_blank" rel="noopener" data-tw>Twitchを見る ↗</a>
+        <a class="btn ghost" href="https://x.com/jagakids" target="_blank" rel="noopener">X（@jagakids）↗</a>
+      </div>
+      <p class="note n1"><svg viewBox="0 0 50 40" width="38" height="30" aria-hidden="true"><path d="M44 36C34 34 20 26 12 8M12 8l-2 10M12 8l9 4"/></svg>コメントもらえるとめっちゃ喜びます</p>
+      <div class="tools">
+        <button class="abtn" data-ach>実績 <span class="acount">0/10</span></button>
+        <button class="tbtn" data-term>&gt;_ ターミナル</button>
+        <span class="kbd">/ キーでも開きます</span>
+      </div>
+    </aside>
+    <main class="pmain">
+      <nav class="pnav" aria-label="ページ内">
+        <a href="#profile">プロフィール</a><a href="#challenge">ダイヤ企画</a><a href="#aim">しじみ撃ち</a><a href="#news">お知らせ</a>
+      </nav>
+      <div data-slot="content"></div>
+      <footer class="pft">
+        <span>© 2026 しじみー ・ 最終更新 2026年12月14日</span>
+        <a href="#top" data-top>ページの上へ</a>
+      </footer>
+    </main>
+  </div>
+</template>
+
+<!-- スマホ版 -->
+<template id="t-sp">
+  <header class="sbar">
+    <a class="logo" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mini"/></svg>しじみー</a>
+    <button class="abtn" data-ach>実績 <span class="acount">0/10</span></button>
+    <button class="tbtn" data-term aria-label="ターミナルを開く">&gt;_</button>
+  </header>
+  <div class="sfeed" aria-hidden="true"><div class="feed" id="feed" data-max="1"></div></div>
+  <section class="shero" id="home">
+    <h1 class="name" aria-label="しじみー"><span>し</span><span>じ</span><span>み</span><span>ー</span></h1>
+    <div data-slot="clam"></div>
+    <p class="lead">Twitchで毎日配信してるゲーム配信者です。顔出しで、だいたいFPSやってます。</p>
+    <div class="cta2">
+      <a class="btn" href="https://www.twitch.tv/shijimin07" target="_blank" rel="noopener" data-tw>Twitch ↗</a>
+      <a class="btn ghost" href="https://x.com/jagakids" target="_blank" rel="noopener">X ↗</a>
+    </div>
+    <p class="note n1"><svg viewBox="0 0 50 40" width="36" height="28" aria-hidden="true"><path d="M44 36C34 34 20 26 12 8M12 8l-2 10M12 8l9 4"/></svg>コメントもらえるとめっちゃ喜びます</p>
+  </section>
+  <div data-slot="content"></div>
+  <section class="sec" id="links">
+    <h2>リンク</h2>
+    <p>配信のお知らせとクリップはXに上げてます。</p>
+    <div class="tiles">
+      <a class="tile tw" href="https://www.twitch.tv/shijimin07" target="_blank" rel="noopener" data-tw><small>毎日ここで配信してます</small><b>Twitch</b><span>twitch.tv/shijimin07</span><i class="arr" aria-hidden="true">↗</i></a>
+      <a class="tile" href="https://x.com/jagakids" target="_blank" rel="noopener"><small>配信のお知らせとクリップ</small><b>X</b><span>@jagakids</span><i class="arr" aria-hidden="true">↗</i></a>
+    </div>
+  </section>
+  <footer class="sft">
+    <p>© 2026 しじみー ・ 最終更新 2026年12月14日</p>
+    <p>パソコンで開くと、見た目が変わります。</p>
+  </footer>
+  <nav class="tabs" aria-label="メニュー">
+    <a href="#home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>ホーム</a>
+    <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>自己紹介</a>
+    <a href="#challenge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/></svg>企画</a>
+    <a href="#aim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>ゲーム</a>
+    <a href="#links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>リンク</a>
+  </nav>
+</template>
+
+<!-- 重ねて出すもの -->
+<div class="term" id="term" hidden role="dialog" aria-modal="true" aria-label="ターミナル">
+  <div class="tbox">
+    <div class="tbar"><span>shijimi@stream:~</span><button id="tclose" aria-label="閉じる">×</button></div>
+    <div class="tout" id="tout" aria-live="polite"></div>
+    <form class="tf" id="tform"><label for="tin">$</label><input id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></form>
+    <div class="chips">
+      <button data-c="help">help</button><button data-c="whoami">whoami</button><button data-c="rank">rank</button><button data-c="shades">shades</button><button data-c="ls">ls</button><button data-c="ping">ping</button><button data-c="kubectl get pods">kubectl get pods</button><button data-c="sudo diamond">sudo diamond</button>
+    </div>
+  </div>
+</div>
+<div class="term" id="achm" hidden role="dialog" aria-modal="true" aria-label="実績">
+  <div class="abox">
+    <div class="tbar"><span id="ahead">実績 0/10</span><button id="aclose" aria-label="閉じる">×</button></div>
+    <ul id="alist"></ul>
+    <p class="anote">このブラウザに保存されます。全部集めると、ちょっとだけいいことがあります。</p>
+  </div>
+</div>
+<div class="atray" id="atray" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const app=$('#app'),mq=matchMedia('(min-width: 900px)');
+const tpl=id=>document.getElementById(id).content.cloneNode(true);
+let ui={},isPC=false,tabIO=null,greeted=false;
+
+/* トースト・紙吹雪・振動 */
+const toastEl=$('#toast');let toastT=0;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+function confetti(){
+  if(reduce)return;
+  const cs=['#5ce1ff','#ffffff','#ff3347'];
+  for(let i=0;i<40;i++){
+    const s=document.createElement('span');s.className='cf';s.textContent='◆';
+    s.style.left=(Math.random()*100)+'vw';s.style.color=cs[i%3];s.style.fontSize=(12+Math.random()*22)+'px';
+    s.style.animationDuration=(1.4+Math.random()*1.4)+'s';s.style.animationDelay=(Math.random()*.4)+'s';
+    document.body.append(s);setTimeout(()=>s.remove(),3400);
+  }
+}
+function buzz(p){try{if(!isPC&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+
+/* 実績 */
+const ACH=[
+  ['hello','はじめまして','しじみに話しかけた','しじみに話しかける'],
+  ['shades','サングラス','しじみにサングラスをかけさせた','しじみを何回か押す'],
+  ['twitch','見に行った','Twitchのリンクを押した','Twitchを見に行く'],
+  ['term','侵入','隠しターミナルを開いた','>_ を押す'],
+  ['sudo','権限がない','ダイヤ権限を要求した','ターミナルで偉そうにする'],
+  ['aim','初陣','しじみ撃ちを遊んだ','しじみ撃ちを1回遊ぶ'],
+  ['plat','うまい人','しじみ撃ちでプラチナ以上','しじみ撃ちで32点以上'],
+  ['dia','ダイヤ（夢）','ダイヤモードを出した','ひみつのコマンド'],
+  ['sleep','寝落ち','しじみの寝落ちを見届けた','しばらく何もしない'],
+  ['end','最後まで見た','ページのいちばん下まで来た','いちばん下まで行く']
+];
+let got=new Set();
+try{const a=JSON.parse(store.get('shijimi-ach')||'[]');if(Array.isArray(a))a.forEach(x=>{if(ACH.some(r=>r[0]===x))got.add(x)})}catch(e){}
+const atray=$('#atray'),achm=$('#achm');
+function achCount(){document.querySelectorAll('.acount').forEach(e=>{e.textContent=got.size+'/'+ACH.length})}
+function achToast(r){
+  const t=document.createElement('div');t.className='at';
+  const i=document.createElement('i'),d=document.createElement('div'),s=document.createElement('small'),b=document.createElement('b');
+  s.textContent='実績解除';b.textContent=r[1];d.append(s,b);t.append(i,d);atray.append(t);
+  setTimeout(()=>t.classList.add('out'),3000);setTimeout(()=>t.remove(),3500);
+}
+function unlock(id){
+  if(got.has(id))return;const r=ACH.find(x=>x[0]===id);if(!r)return;
+  got.add(id);store.set('shijimi-ach',JSON.stringify([...got]));achCount();achToast(r);buzz(20);
+  if(got.size===ACH.length)setTimeout(()=>{toast('全部集まった。ありがとう、今度配信来てね');confetti()},1400);
+}
+function openAch(){
+  $('#ahead').textContent='実績 '+got.size+'/'+ACH.length;
+  const ul=$('#alist');ul.textContent='';
+  for(const r of ACH){
+    const has=got.has(r[0]),li=document.createElement('li'),i=document.createElement('i'),d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');
+    if(has)li.className='got';b.textContent=has?r[1]:'？？？';s.textContent=has?r[2]:'ヒント: '+r[3];d.append(b,s);li.append(i,d);ul.append(li);
+  }
+  achm.hidden=false;
+}
+$('#aclose').addEventListener('click',()=>{achm.hidden=true});
+achm.addEventListener('click',e=>{if(e.target===achm)achm.hidden=true});
+
+/* どこを撃ってもヒットマーカー */
+const HM='<svg viewBox="0 0 24 24" width="24" height="24"><g stroke-linecap="round"><path d="M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5" stroke="#0f0d0e" stroke-width="5"/><path d="M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5" stroke="#fff" stroke-width="2.4"/></g></svg>';
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('#stage,#term,#achm,.tabs'))return;
+  const m=document.createElement('span');m.className='hm';m.innerHTML=HM;
+  m.style.left=e.clientX+'px';m.style.top=e.clientY+'px';document.body.append(m);
+  setTimeout(()=>m.remove(),400);
+});
+
+/* ダイヤモード */
+let isDia=false;
+function dia(on){
+  isDia=on;document.documentElement.classList.toggle('dia',on);
+  toast(on?'ダイヤモード（夢）':'現実に戻った');
+  if(on){confetti();unlock('dia');buzz([30,40,30])}
+}
+
+/* キルログ */
+const KF=[['しじみー','眠気'],['ランク','しじみー'],['しじみー','月曜日'],['エイム','しじみー'],['しじみー','沈黙'],['寝落ち','しじみー'],['しじみー','退屈'],['ダイヤ帯','しじみー'],['しじみー','定時'],['しじみー','気まずい空気'],['味方の圧','しじみー'],['しじみー','障害アラート']];
+let kfi=Math.floor(Math.random()*KF.length);
+function killfeed(force){
+  const f=ui.feed;if(!f||!f.isConnected)return;
+  const r=f.getBoundingClientRect();
+  if(!force&&(document.hidden||r.bottom<0||r.top>innerHeight))return;
+  const [a,b]=KF[kfi%KF.length];kfi++;
+  const max=Number(f.dataset.max)||2;
+  if(max===1)f.textContent='';
+  const row=document.createElement('div');row.className='kf';
+  const sa=document.createElement('span'),sb=document.createElement('span');
+  sa.textContent=a;sb.textContent=b;if(a==='しじみー')sa.className='me';if(b==='しじみー')sb.className='me';
+  row.append(sa);row.insertAdjacentHTML('beforeend','<svg viewBox="0 0 60 20"><use href="#gun"/></svg>');row.append(sb);
+  f.append(row);
+  const rows=f.querySelectorAll('.kf:not(.out)');
+  if(rows.length>max){const o=rows[0];o.classList.add('out');setTimeout(()=>o.remove(),450)}
+}
+setInterval(()=>{if(!reduce)killfeed(false)},3000);
+
+/* しじみ：目で追う・しゃべる・サングラス・寝落ち */
+function look(x,y){
+  const s=ui.svg;if(!s)return;const r=s.getBoundingClientRect();if(!r.width)return;
+  for(const [cx,cy,p] of [[158,214,ui.p1],[242,214,ui.p2]]){
+    const ex=r.left+cx/400*r.width,ey=r.top+cy/400*r.height,dx=x-ex,dy=y-ey,d=Math.hypot(dx,dy)||1,k=Math.min(11,d/16)/d;
+    p.setAttribute('transform','translate('+(dx*k).toFixed(1)+' '+(dy*k).toFixed(1)+')');
+  }
+  const gx=Math.max(-1,Math.min(1,(x-(r.left+r.width/2))/r.width));
+  ui.glare.setAttribute('transform','translate('+(gx*14).toFixed(1)+' 0)');
+}
+let lookRaf=0,lx=0,ly=0;
+addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;if(!lookRaf)lookRaf=requestAnimationFrame(()=>{lookRaf=0;look(lx,ly)})},{passive:true});
+addEventListener('pointerdown',e=>look(e.clientX,e.clientY),{passive:true});
+
+const lines=['今日も配信するよ','エイムどこいった','ダイヤまだ？って聞かないで','コメントしてくれ〜','あと1試合だけ（3時間後）','しじみの味噌汁飲んだ？','ねむい','Twitch来て','押しすぎじゃない？','実績いくつ取った？'];
+let last=-1,taps=0,talkT=0,bubT=0,cool=false;
+function say(m){
+  if(!ui.bub)return;
+  ui.bub.textContent=m;ui.bub.classList.add('show');ui.svg.classList.add('talk');
+  clearTimeout(talkT);talkT=setTimeout(()=>{if(ui.svg)ui.svg.classList.remove('talk')},900);
+  clearTimeout(bubT);bubT=setTimeout(()=>{if(ui.bub)ui.bub.classList.remove('show')},3200);
+}
+function shades(on){cool=on;if(ui.svg)ui.svg.classList.toggle('cool',on);if(on)unlock('shades')}
+function clamTap(){
+  taps++;unlock('hello');buzz(10);
+  let msg;
+  if(taps===10){msg='……なんか光ってない？';setTimeout(()=>dia(!isDia),600)}
+  else if(taps%4===0){shades(!cool);msg=cool?'サングラスかけとく':'やっぱ前見えない'}
+  else{let i;do{i=Math.floor(Math.random()*lines.length)}while(i===last);last=i;msg=lines[i]}
+  say(msg);
+  const b=ui.body;b.classList.remove('boing');void b.getBoundingClientRect();b.classList.add('boing');
+}
+let idleT=0,asleep=false,lastPoke=0;
+function fallAsleep(){
+  if(!$('#term').hidden||!achm.hidden||g.on||!ui.svg){poke(true);return}
+  asleep=true;ui.svg.classList.add('sleep');ui.zz.classList.add('on');say('（寝落ち中）');
+}
+function poke(force){
+  const now=Date.now();
+  if(asleep){asleep=false;if(ui.svg){ui.svg.classList.remove('sleep');ui.zz.classList.remove('on')}say('はっ……寝てない');unlock('sleep')}
+  else if(!force&&now-lastPoke<500)return;
+  lastPoke=now;clearTimeout(idleT);idleT=setTimeout(fallAsleep,25000);
+}
+['pointermove','pointerdown','keydown','scroll','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>poke(false),{passive:true}));
+
+/* しじみ撃ち */
+const RANKS=[['ブロンズ',0,'#b87333','しじみーといい勝負'],['シルバー',12,'#c0c4cc','伸びしろあり'],['ゴールド',22,'#f2c94c','けっこううまい'],['プラチナ',32,'#7fd1c7','たぶんしじみーよりうまい'],['ダイヤ',42,'#5ce1ff','ダイヤ。おめでとう'],['しじみマスター',55,'#ff3347','うますぎる。配信で教えてほしい']];
+const MS={5:'5連続！',10:'10連続 ACE！',15:'15連続',20:'20連続 人間？'};
+const DUR=20000;
+const TG='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="var(--red)" stroke="#fff" stroke-width="4"/><use href="#mini" x="16" y="14" width="68" height="68"/></svg>';
+let g={on:false,score:0,rank:'ブロンズ',timers:new Set()},best=Number(store.get('shijimi-best'))||0,sound=true,ac=null;
+function beep(f1,f2,d,type,vol){
+  if(!sound||!ac)return;
+  try{const t=ac.currentTime,o=ac.createOscillator(),gn=ac.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);gn.gain.setValueAtTime(vol||.08,t);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn);gn.connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}
+}
+function upd(){ui.hS.textContent=g.score;ui.hC.textContent=g.combo}
+function pop(x,y,t,c){const p=document.createElement('span');p.className='pop'+(c?' '+c:'');p.textContent=t;p.style.left=x+'px';p.style.top=y+'px';ui.stage.append(p);setTimeout(()=>p.remove(),650)}
+function burst(x,y){
+  if(reduce)return;
+  for(let i=0;i<7;i++){
+    const s=document.createElement('i'),a=Math.random()*Math.PI*2,d=28+Math.random()*40;
+    s.className='shd';s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--x',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--y',(Math.sin(a)*d).toFixed(0)+'px');
+    ui.stage.append(s);setTimeout(()=>s.remove(),500);
+  }
+}
+function banner(t){
+  const st=ui.stage,b=document.createElement('div');b.className='bnr';b.textContent=t;st.append(b);setTimeout(()=>b.remove(),950);
+  if(!reduce){st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake')}
+  beep(523,1046,.25,'sawtooth',.05);buzz([25,30,25]);
+}
+function later(fn,ms){const t=setTimeout(()=>{g.timers.delete(t);fn()},ms);g.timers.add(t);return t}
+function respawn(){later(spawn,90+Math.random()*160)}
+function spawn(){
+  if(!g.on)return;
+  const st=ui.stage,W=st.clientWidth,H=st.clientHeight;
+  const sz=Math.round(isPC?Math.max(50,Math.min(76,W/9)):Math.max(58,Math.min(84,W/5.5)));
+  const prog=Math.min(1,(performance.now()-g.t0)/DUR),life=Math.round(1500-prog*650);
+  const x=Math.random()*(W-sz),y=Math.random()*(H-sz);
+  const el=document.createElement('div');el.className='tg';el.innerHTML=TG;
+  el.style.cssText='left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px;--life:'+life+'ms';
+  const tm=later(()=>{if(!el.isConnected)return;el.remove();if(g.on){g.combo=0;upd();respawn()}},life);
+  el.addEventListener('pointerdown',e=>{
+    e.stopPropagation();e.preventDefault();if(!g.on||!el.isConnected)return;
+    clearTimeout(tm);g.timers.delete(tm);el.remove();
+    g.hits++;g.shots++;g.combo++;g.maxc=Math.max(g.maxc,g.combo);
+    const pts=1+Math.floor(g.combo/5);g.score+=pts;
+    burst(x+sz/2,y+sz/2);pop(x+sz/2,y+sz/2,'+'+pts+(g.combo>=5?'  ×'+g.combo:''));
+    beep(900+Math.min(g.combo,20)*30,1600,.07);buzz(12);upd();respawn();
+    if(MS[g.combo])banner(MS[g.combo]);
+  });
+  st.append(el);
+}
+function tick(){
+  if(!g.on)return;
+  const left=Math.max(0,DUR-(performance.now()-g.t0));ui.hT.textContent=(left/1000).toFixed(1);
+  if(left<=0){finish();return}
+  requestAnimationFrame(tick);
+}
+function stopGame(){g.on=false;g.timers.forEach(clearTimeout);g.timers.clear()}
+function start(){
+  if(!ac){try{const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}catch(e){}}
+  if(ac&&ac.resume)ac.resume().catch(()=>{});
+  stopGame();
+  ui.stage.querySelectorAll('.tg,.pop,.shd,.bnr').forEach(n=>n.remove());
+  g={on:true,score:0,hits:0,shots:0,combo:0,maxc:0,rank:'ブロンズ',t0:performance.now(),timers:new Set()};
+  ui.ovS.hidden=true;ui.ovR.hidden=true;upd();spawn();spawn();requestAnimationFrame(tick);beep(440,880,.15);
+}
+function finish(){
+  stopGame();
+  ui.stage.querySelectorAll('.tg').forEach(n=>n.remove());ui.hT.textContent='0.0';
+  let rk=RANKS[0];for(const r of RANKS)if(g.score>=r[1])rk=r;g.rank=rk[0];
+  const nb=g.score>best;if(nb){best=g.score;store.set('shijimi-best',String(best));ui.hB.textContent=best}
+  const acc=g.shots?Math.round(g.hits/g.shots*100):0;
+  $('#rName').textContent=rk[0];$('#rName').style.color=rk[2];$('#rGem').style.background=rk[2];
+  $('#rScore').textContent=g.score+'点';
+  $('#rMeta').textContent='命中 '+g.hits+'発 ・ 命中率 '+acc+'% ・ 最大コンボ '+g.maxc+(nb?' ・ 自己ベスト更新':'');
+  $('#rMsg').textContent=rk[3];
+  ui.ovR.hidden=false;beep(660,1320,.3,'triangle',.07);
+  unlock('aim');if(rk[1]>=32)unlock('plat');
+  if(rk[1]>=42)confetti();
+}
+function stageMiss(e){
+  if(!g.on||e.target.closest('.ov'))return;
+  g.shots++;g.combo=0;const r=ui.stage.getBoundingClientRect();
+  pop(e.clientX-r.left,e.clientY-r.top,'ハズレ','m');beep(220,110,.08,'square',.03);upd();
+}
+async function copyRes(e){
+  const b=e.currentTarget,t='しじみ撃ちで'+g.score+'点、ランクは'+g.rank+'でした #しじみ撃ち https://www.twitch.tv/shijimin07';
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーした'}catch(err){b.textContent='コピーできなかった'}
+  setTimeout(()=>{b.textContent='結果をコピー'},1800);
+}
+function sndLabel(b){b.textContent='音 '+(sound?'オン':'オフ');b.setAttribute('aria-pressed',String(sound))}
+
+/* 隠しターミナル */
+const term=$('#term'),tout=$('#tout'),tin=$('#tin');
+let hist=[],hi=0,booted=false,pinging=false;
+function line(t,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=t;tout.append(d);tout.scrollTop=tout.scrollHeight}
+function lines2(a){a.forEach(t=>line(t))}
+function link(label,href){const d=document.createElement('div');d.append('→ ');const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;d.append(a);tout.append(d);tout.scrollTop=tout.scrollHeight}
+function openTerm(){
+  term.hidden=false;unlock('term');
+  if(!booted){booted=true;lines2(['shijimi-os','help で使えるコマンドが出ます',''])}
+  if(fine)setTimeout(()=>tin.focus(),30);
+}
+function closeTerm(){term.hidden=true}
+const files={
+  'profile.txt':['名前: しじみー','配信: Twitch（毎日・顔出し）','仕事: インフラエンジニア'],
+  'challenge.txt':['FPSのランクを全部ダイヤにするまで終わらない企画','期限: なし（一生やる）'],
+  'secret.txt':['↑ ↑ ↓ ↓ ← → ← → B A','スマホなら、しじみを10回押す'],
+  'aim.sh':['#!/bin/sh','# しじみ撃ち。aim で起動']
+};
+function ping(){
+  if(pinging)return;pinging=true;line('PING shijimi (127.0.0.7)');let n=0;
+  const iv=setInterval(()=>{n++;line('64 bytes from しじみー: seq='+n+' time='+(8+Math.random()*30).toFixed(1)+' ms');
+    if(n===4){clearInterval(iv);line('4 packets transmitted, 4 received, 0% packet loss');line('（エイムは100% loss）');pinging=false}},420);
+}
+function run(raw){
+  const s=raw.trim();line('$ '+s,'u');if(!s)return;
+  hist.push(s);hi=hist.length;
+  const parts=s.split(/\s+/),cmd=parts[0].toLowerCase(),arg=parts.slice(1).join(' ');
+  switch(cmd){
+    case 'help':return lines2(['whoami, rank, twitch, x, shades, achievements,','ping, ls, cat, uptime, date, aim, clear, exit','（ほかにもあるかも）']);
+    case 'whoami':return lines2(['しじみー','顔出しのゲーム配信者。昼はインフラエンジニア']);
+    case 'rank':return lines2(['全FPSダイヤチャレンジ','  APEX LEGENDS   挑戦中','  VALORANT       挑戦中','  OVERWATCH 2    挑戦中']);
+    case 'shades':shades(!cool);return line(cool?'サングラス: on（しじみを見に行って）':'サングラス: off');
+    case 'achievements':case 'ach':return lines2(ACH.map(r=>(got.has(r[0])?'  [x] '+r[1]:'  [ ] ？？？')).concat([got.size+'/'+ACH.length]));
+    case 'ls':return line('profile.txt  challenge.txt  secret.txt  aim.sh');
+    case 'cat':{const v=files[arg];if(!arg)return line('cat: ファイル名がない（ls で一覧）');return v?lines2(v):line('cat: '+arg+': No such file or directory')}
+    case 'uptime':return line('up 毎日, 配信 300回以上, エイム 不安定');
+    case 'date':return line(new Date().toLocaleString('ja-JP'));
+    case 'echo':return line(arg);
+    case 'clear':tout.textContent='';return;
+    case 'exit':return closeTerm();
+    case 'twitch':return link('twitch.tv/shijimin07','https://www.twitch.tv/shijimin07');
+    case 'x':return link('x.com/jagakids','https://x.com/jagakids');
+    case 'ping':return ping();
+    case 'aim':case './aim.sh':case 'sh':case 'bash':closeTerm();$('#aim').scrollIntoView({behavior:reduce?'auto':'smooth'});return;
+    case 'systemctl':return /status\s+aim/.test(arg)?lines2(['● aim.service - しじみーのエイム','   Loaded: loaded (/etc/shijimi/aim.service)','   Active: failed (Result: 緊張)']):line('Usage: systemctl status aim');
+    case 'kubectl':return /get\s+pods?/.test(arg)?lines2(['NAME              READY   STATUS','shijimi-stream    1/1     Running','shijimi-talk      1/1     Running','shijimi-aim       0/1     CrashLoopBackOff']):line('Usage: kubectl get pods');
+    case 'sudo':
+      if(/^rm/.test(arg))return line('やめて');
+      if(arg==='diamond'){unlock('sudo');line('[sudo] password for shijimi: ');setTimeout(()=>{line('Sorry, try again.');line('（実力が足りないみたいです。secret.txt にヒント）')},600);return}
+      return line(arg?'shijimi is not in the sudoers file.':'usage: sudo command');
+    case 'rm':return line('やめて');
+    case 'diamond':return line('それはコマンドじゃ取れない');
+  }
+  line(parts[0]+': command not found');
+}
+$('#tform').addEventListener('submit',e=>{e.preventDefault();run(tin.value);tin.value=''});
+tin.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);tin.value=hist[hi]}
+  else if(e.key==='ArrowDown'&&hist.length){e.preventDefault();hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||''}
+});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>run(b.dataset.c)));
+$('#tclose').addEventListener('click',closeTerm);
+term.addEventListener('click',e=>{if(e.target===term)closeTerm()});
+
+/* キーボード：/ でターミナル、コナミコマンドでダイヤ */
+const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!term.hidden){closeTerm();return}if(!achm.hidden){achm.hidden=true;return}}
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  kp=k===kon[kp]?kp+1:(k===kon[0]?(kp===2?2:1):0);
+  if(kp===kon.length){kp=0;dia(!isDia)}
+  if((e.key==='/'||e.key==='`')&&term.hidden){e.preventDefault();openTerm()}
+});
+
+/* スクロールの進み具合 */
+const xp=$('#xp');let xpRaf=0;
+function xpUpd(){xpRaf=0;const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,scrollY/h):0;xp.style.transform='scaleX('+p.toFixed(4)+')';if(h>0&&p>.985)unlock('end')}
+addEventListener('scroll',()=>{if(!xpRaf)xpRaf=requestAnimationFrame(xpUpd)},{passive:true});
+
+/* 画面の幅でスマホ版とパソコン版を組み立てる */
+function bind(){
+  ui={svg:$('#clam'),body:$('#body'),bub:$('#bubble'),glare:$('#glare'),zz:$('#zz'),p1:$('#p1'),p2:$('#p2'),feed:$('#feed'),stage:$('#stage'),hT:$('#hT'),hS:$('#hS'),hC:$('#hC'),hB:$('#hB'),ovS:$('#ovStart'),ovR:$('#ovRes')};
+  ui.svg.classList.toggle('cool',cool);
+  $('#clambtn').addEventListener('click',clamTap);
+  app.querySelectorAll('[data-tw]').forEach(a=>a.addEventListener('click',()=>unlock('twitch')));
+  app.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',openTerm));
+  app.querySelectorAll('[data-ach]').forEach(b=>b.addEventListener('click',openAch));
+  app.querySelectorAll('[data-top]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}));
+  achCount();
+  ui.hB.textContent=best;
+  $('#gStart').addEventListener('click',start);$('#gAgain').addEventListener('click',start);
+  $('#gCopy').addEventListener('click',copyRes);
+  const snd=$('#gSnd');sndLabel(snd);snd.addEventListener('click',()=>{sound=!sound;sndLabel(snd)});
+  ui.stage.addEventListener('pointerdown',stageMiss);
+  if(tabIO){tabIO.disconnect();tabIO=null}
+  if(!isPC&&'IntersectionObserver' in window){
+    const tabs=[...app.querySelectorAll('.tabs a')];
+    tabIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
+    tabs.forEach(a=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t)tabIO.observe(t)});
+  }
+  killfeed(true);if(isPC)setTimeout(()=>killfeed(true),900);
+}
+function mount(){
+  isPC=mq.matches;stopGame();asleep=false;
+  app.className=isPC?'pc':'sp';document.body.dataset.l=isPC?'pc':'sp';
+  app.textContent='';app.append(tpl(isPC?'t-pc':'t-sp'));
+  app.querySelectorAll('[data-slot]').forEach(s=>s.replaceWith(tpl('t-'+s.dataset.slot)));
+  bind();xpUpd();
+  if(!greeted){greeted=true;setTimeout(()=>say('どうも、しじみーです'),900)}
+}
+if(mq.addEventListener)mq.addEventListener('change',mount);else if(mq.addListener)mq.addListener(mount);
+mount();poke(true);
+
+/* タブを離れると呼び戻す */
+const baseTitle=document.title;
+document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'おーい、戻ってきて':baseTitle});
+console.log('ソース見てる人へ: / キーでターミナルが開きます');
+}
+</script>
+</body>
+</html>
